@@ -1,7 +1,6 @@
 /**
  * 黄果短剧图片解密 · 通用脚本
  * 支持：Surge / Loon / Stash / Egern / Quantumult X / Shadowrocket
- * 作者：MK
  */
 function detectEnv() {
   if (typeof Egern !== "undefined") return "Egern";
