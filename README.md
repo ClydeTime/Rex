@@ -1,41 +1,31 @@
-# Rex
+# Rex 模块
 
-Rex 模块仓库。
+Rex 模块合集。点下面的链接，在 Rex 里一键安装。
 
-## modules/
+## 模块
 
-| 文件 | 说明 |
-|---|---|
-| `huangguo.js` | 黄果短剧模块（加密发布版，只能导入 Rex 使用） |
+### 黄果短剧
 
-## 安装
+AI 短剧、AI 漫剧、榜单和吃瓜，支持搜索与播放。
 
-1. 打开 Rex，导入 `modules/huangguo.js`；
-2. 或在 [模块测试](https://modules.rexnow.app/) 里粘贴该文件内容。
+**安装**：[点此在 Rex 中安装](https://rexnow.tv/widget/?url=https://raw.githubusercontent.com/ClydeTime/Rex/refs/heads/main/modules/huangguo.js)
 
-加密模块无法在本地脚本和网页测试器中运行，最终效果以 Rex App 为准。
+## 安装方式
 
-## 黄果短剧 · 黄果短剧模块
+每个模块都在 `modules/` 目录下。安装时用 `rexnow.tv/widget` 带上模块的原始地址：
 
-| 入口 | 对应站点 | 数据来源 |
-|---|---|---|
-| 最近更新 | `/ai-duanju/` | `/api/videos?sort=new` |
-| 推荐榜 | — | `/api/feed/recommend` |
-| AI短剧 | `/ai-duanju/hot/` | 页面 hot 面板 |
-| AI漫剧 | `/ai-manju/hot/` | 页面 hot 面板 |
-| 热播榜 | `/ranks/hot/` | 页面排行 |
-| 飙升榜 | `/ranks/potential/` | 页面排行 |
-| 吃瓜 | `/blog/gossip/` | `/api/posts` |
-| 搜索 | — | `/api/search` |
-| 播放线路 | — | `/api/videos/:id/episodes/:ep/playback`、`/api/posts/:id/playback` |
+```
+https://rexnow.tv/widget/?url=https://raw.githubusercontent.com/ClydeTime/Rex/refs/heads/main/modules/<模块文件名>.js
+```
 
-实现要点：
+例如黄果短剧：
 
-- 播放地址在同一集内复用同一份签名，避免 Rex 判定「所选资源已变化」；
-- 播放接口按「空实体 → 显式 JSON」兼容，避免「播放参数无效」导致资源为空；
-- 吃瓜图文帖会自动转到正文里指向的那部短剧；
-- AI 短剧 / AI 漫剧 / 榜单直接读取网页已渲染的卡片，与网页逐条一致。
+```
+https://rexnow.tv/widget/?url=https://raw.githubusercontent.com/ClydeTime/Rex/refs/heads/main/modules/huangguo.js
+```
+
+链接可以在浏览器或手机里直接打开，会跳转到 Rex 完成安装。
 
 ## 许可
 
-MIT，见 [LICENSE](LICENSE)。数据与内容版权归黄果短剧所有。
+MIT，见 [LICENSE](LICENSE)。
