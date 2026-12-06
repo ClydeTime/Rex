@@ -2,3 +2,7 @@
 _old/
 *.log
 node_modules/
+
+# 源码目录不发布：加密模块公开后仍可被解出源码，原始工程只留本地
+src/
+fixtures.json
