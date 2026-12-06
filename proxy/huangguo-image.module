@@ -1,0 +1,8 @@
+#!name=黄果短剧图片解密
+#!desc=解密黄果短剧封面与详情页图片，作者 MK
+
+[Script]
+huangguo-image = type=http-response,pattern=^https:\/\/pic\.(?:(?:qnlycc|drleao|eanfog|zdmhyg|tuafjz)\.cn|(?:elcvgx|adjykj)\.com)\/,requires-body=1,binary-body-mode=1,max-size=8388608,script-path=https://raw.githubusercontent.com/ClydeTime/Rex/main/proxy/image-proxy.min.js
+
+[MITM]
+hostname = pic.adjykj.com, pic.elcvgx.com, pic.qnlycc.cn, pic.drleao.cn, pic.eanfog.cn, pic.zdmhyg.cn, pic.tuafjz.cn
