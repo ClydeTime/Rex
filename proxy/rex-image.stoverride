@@ -1,5 +1,5 @@
-name: "黄果短剧图片解密"
-desc: "解密黄果短剧封面与详情页图片"
+name: "Rex通用图片解密"
+desc: "解密 Rex 模块的封面与详情页图片"
 author: "MK"
 category: "MK"
 icon: "https://huangguoai.com/favicon.ico"
@@ -7,6 +7,7 @@ homepage: "https://github.com/ClydeTime/Rex"
 
 http:
   mitm:
+    - "pic.hfdqcn.cn"
     - "pic.adjykj.com"
     - "pic.elcvgx.com"
     - "pic.qnlycc.cn"
@@ -15,8 +16,8 @@ http:
     - "pic.zdmhyg.cn"
     - "pic.tuafjz.cn"
   script:
-    - match: ^https:\/\/pic\.(?:(?:qnlycc|drleao|eanfog|zdmhyg|tuafjz)\.cn|(?:elcvgx|adjykj)\.com)\/
-      name: "黄果短剧图片解密"
+    - match: ^https:\\/\\/pic\\.[a-z0-9-]+(?:\\.[a-z0-9-]+)*\\.[a-z]{2,}\\/
+      name: "Rex通用图片解密"
       type: response
       body_required: true
       binary_body: true

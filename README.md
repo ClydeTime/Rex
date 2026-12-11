@@ -14,16 +14,16 @@ AI 短剧、AI 漫剧、榜单和吃瓜，支持搜索与播放。
 
 ## proxy
 
-黄果短剧的图片解密脚本，支持 Surge、Loon、Stash、Egern、Quantumult X、Shadowrocket。
+Rex 通用图片解密脚本，支持 Surge、Loon、Stash、Egern、Quantumult X、Shadowrocket。
 
 | 代理软件 | 模块文件 |
 |---|---|
-| Surge | [huangguo-image.sgmodule](proxy/huangguo-image.sgmodule) |
-| Loon | [huangguo-image.plugin](proxy/huangguo-image.plugin) |
-| Stash | [huangguo-image.stoverride](proxy/huangguo-image.stoverride) |
-| Egern | [huangguo-image.yaml](proxy/huangguo-image.yaml) |
-| Quantumult X | [huangguo-image.conf](proxy/huangguo-image.conf) |
-| Shadowrocket | [huangguo-image.module](proxy/huangguo-image.module) |
+| Surge | [rex-image.sgmodule](proxy/rex-image.sgmodule) |
+| Loon | [rex-image.plugin](proxy/rex-image.plugin) |
+| Stash | [rex-image.stoverride](proxy/rex-image.stoverride) |
+| Egern | [rex-image.yaml](proxy/rex-image.yaml) |
+| Quantumult X | [rex-image.conf](proxy/rex-image.conf) |
+| Shadowrocket | [rex-image.module](proxy/rex-image.module) |
 
 导入模块并开启 MITM 即可。详细说明见 [proxy/README.md](proxy/README.md)。
 

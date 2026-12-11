@@ -1,19 +1,20 @@
-name: 黄果短剧图片解密
-description: 解密黄果短剧封面与详情页图片
+name: Rex通用图片解密
+description: 解密 Rex 模块的封面与详情页图片
 author: MK
 category: MK
 icon: https://huangguoai.com/favicon.ico
 homepage: https://github.com/ClydeTime/Rex
 scriptings:
   - http_response:
-      name: 黄果短剧图片解密
-      match: ^https:\/\/pic\.(?:(?:qnlycc|drleao|eanfog|zdmhyg|tuafjz)\.cn|(?:elcvgx|adjykj)\.com)\/
+      name: Rex通用图片解密
+      match: ^https:\\/\\/pic\\.[a-z0-9-]+(?:\\.[a-z0-9-]+)*\\.[a-z]{2,}\\/
       script_url: https://raw.githubusercontent.com/ClydeTime/Rex/main/proxy/image-proxy.min.js
       timeout: 10
       body_required: true
       binary_body: true
 mitm:
   hostnames:
+    - pic.hfdqcn.cn
     - pic.adjykj.com
     - pic.elcvgx.com
     - pic.qnlycc.cn

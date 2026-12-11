@@ -1,0 +1,12 @@
+#!name=Rex通用图片解密
+#!desc=解密 Rex 模块的封面与详情页图片
+#!author=MK
+#!category=MK
+#!homepage=https://github.com/ClydeTime/Rex
+#!icon=https://huangguoai.com/favicon.ico
+
+[Script]
+rex-image = type=http-response,pattern=^https:\\/\\/pic\\.[a-z0-9-]+(?:\\.[a-z0-9-]+)*\\.[a-z]{2,}\\/,requires-body=1,binary-body-mode=1,max-size=8388608,script-path=https://raw.githubusercontent.com/ClydeTime/Rex/main/proxy/image-proxy.min.js
+
+[MITM]
+hostname = %APPEND% pic.hfdqcn.cn, pic.adjykj.com, pic.elcvgx.com, pic.qnlycc.cn, pic.drleao.cn, pic.eanfog.cn, pic.zdmhyg.cn, pic.tuafjz.cn

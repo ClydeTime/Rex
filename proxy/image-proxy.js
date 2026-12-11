@@ -1,5 +1,5 @@
 /**
- * 黄果短剧图片解密 · 通用脚本
+ * Rex 通用图片解密
  * 支持：Surge / Loon / Stash / Egern / Quantumult X / Shadowrocket
  */
 function detectEnv() {
@@ -16,7 +16,7 @@ function detectEnv() {
 var PLATFORM = detectEnv();
 
 function log(message) {
-  console.log("[huangguo-image] " + message);
+  console.log("[rex-image] " + message);
 }
 
 /* ---------------- AES-128-CBC 解密 ---------------- */
@@ -153,11 +153,12 @@ function cleanHeaders(headers, type) {
   });
   out["Content-Type"] = type;
   out["Cache-Control"] = "no-store";
-  out["X-Huangguo-Image"] = "decrypted-v1";
+  out["X-Rex-Image"] = "decrypted-v1";
   return out;
 }
 
-var HOSTS = /^https:\/\/pic\.(?:(?:qnlycc|drleao|eanfog|zdmhyg|tuafjz)\.cn|(?:elcvgx|adjykj)\.com)\//i;
+// 图片域名会变，这里按「pic.*」前缀匹配，避免换域名就失效。
+var HOSTS = /^https:\/\/pic\.[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}\//i;
 
 /* ---------------- 主流程 ---------------- */
 
