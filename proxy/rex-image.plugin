@@ -6,7 +6,7 @@
 #!icon=https://huangguoai.com/favicon.ico
 
 [Script]
-http-response ^https:\\/\\/pic\\.[a-z0-9-]+(?:\\.[a-z0-9-]+)*\\.[a-z]{2,}\\/ script-path=https://raw.githubusercontent.com/ClydeTime/Rex/main/proxy/image-proxy.min.js,requires-body=true,binary-body-mode=true,max-size=8388608,tag=Rex通用图片解密
+http-response ^https:\/\/pic\.(?:(?:qnlycc|drleao|eanfog|zdmhyg|tuafjz|hfdqcn)\.cn|(?:elcvgx|adjykj)\.com)\/ script-path=https://raw.githubusercontent.com/ClydeTime/Rex/main/proxy/image-proxy.min.js,requires-body=true,binary-body-mode=true,max-size=8388608,tag=Rex通用图片解密
 
 [MITM]
 hostname = %APPEND% pic.hfdqcn.cn, pic.adjykj.com, pic.elcvgx.com, pic.qnlycc.cn, pic.drleao.cn, pic.eanfog.cn, pic.zdmhyg.cn, pic.tuafjz.cn

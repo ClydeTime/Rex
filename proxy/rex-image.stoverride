@@ -16,7 +16,7 @@ http:
     - "pic.zdmhyg.cn"
     - "pic.tuafjz.cn"
   script:
-    - match: ^https:\\/\\/pic\\.[a-z0-9-]+(?:\\.[a-z0-9-]+)*\\.[a-z]{2,}\\/
+    - match: ^https:\\/\\/pic\\.(?:(?:qnlycc|drleao|eanfog|zdmhyg|tuafjz|hfdqcn)\\.cn|(?:elcvgx|adjykj)\\.com)\\/
       name: "Rex通用图片解密"
       type: response
       body_required: true

@@ -7,7 +7,7 @@ homepage: https://github.com/ClydeTime/Rex
 scriptings:
   - http_response:
       name: Rex通用图片解密
-      match: ^https:\\/\\/pic\\.[a-z0-9-]+(?:\\.[a-z0-9-]+)*\\.[a-z]{2,}\\/
+      match: ^https:\\/\\/pic\\.(?:(?:qnlycc|drleao|eanfog|zdmhyg|tuafjz|hfdqcn)\\.cn|(?:elcvgx|adjykj)\\.com)\\/
       script_url: https://raw.githubusercontent.com/ClydeTime/Rex/main/proxy/image-proxy.min.js
       timeout: 10
       body_required: true

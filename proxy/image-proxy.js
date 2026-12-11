@@ -157,8 +157,8 @@ function cleanHeaders(headers, type) {
   return out;
 }
 
-// 图片域名会变，这里按「pic.*」前缀匹配，避免换域名就失效。
-var HOSTS = /^https:\/\/pic\.[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}\//i;
+// 图片域名逐个列举，新增域名时在这里补一项。
+var HOSTS = /^https:\/\/pic\.(?:(?:qnlycc|drleao|eanfog|zdmhyg|tuafjz|hfdqcn)\.cn|(?:elcvgx|adjykj)\.com)\//i;
 
 /* ---------------- 主流程 ---------------- */
 
