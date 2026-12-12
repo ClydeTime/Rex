@@ -80,26 +80,69 @@ function gmul(a, b) {
   return r & 0xff;
 }
 
+// 预计算 GF(2^8) 乘法表，把 AES 还原列变换从 ~4 亿次位运算降到查表。
+var M9 = new Uint8Array(256), M11 = new Uint8Array(256),
+    M13 = new Uint8Array(256), M14 = new Uint8Array(256);
+(function buildMul() {
+  for (var x = 0; x < 256; x++) {
+    M9[x] = gmul(x, 9);
+    M11[x] = gmul(x, 11);
+    M13[x] = gmul(x, 13);
+    M14[x] = gmul(x, 14);
+  }
+})();
+
+// 两块固定缓冲区轮换，避免每轮 slice 分配（AES 每块 9 次，百万块就是百万次 GC）。
+var _a = new Uint8Array(16), _b = new Uint8Array(16);
+
 function decryptBlock(src, offset, prev) {
-  var st = new Array(16);
+  var st = _a, tmp = _b;
   for (var i = 0; i < 16; i++) st[i] = src[offset + i] ^ ROUND_KEY[160 + i];
 
   for (var round = 9; round >= 0; round--) {
-    var old = st.slice(0);
-    for (var c = 0; c < 4; c++) {
-      for (var r = 0; r < 4; r++) {
-        var pos = c * 4 + r;
-        st[pos] = INV[old[((c - r + 4) % 4) * 4 + r]] ^ ROUND_KEY[round * 16 + pos];
-      }
-    }
+    var k = round * 16;
+    // 逆字节代换 + 逆列移位（展开避免取模与双重循环）
+    tmp[0]  = INV[st[0]]  ^ ROUND_KEY[k];
+    tmp[1]  = INV[st[13]] ^ ROUND_KEY[k + 1];
+    tmp[2]  = INV[st[10]] ^ ROUND_KEY[k + 2];
+    tmp[3]  = INV[st[7]]  ^ ROUND_KEY[k + 3];
+    tmp[4]  = INV[st[4]]  ^ ROUND_KEY[k + 4];
+    tmp[5]  = INV[st[1]]  ^ ROUND_KEY[k + 5];
+    tmp[6]  = INV[st[14]] ^ ROUND_KEY[k + 6];
+    tmp[7]  = INV[st[11]] ^ ROUND_KEY[k + 7];
+    tmp[8]  = INV[st[8]]  ^ ROUND_KEY[k + 8];
+    tmp[9]  = INV[st[5]]  ^ ROUND_KEY[k + 9];
+    tmp[10] = INV[st[2]]  ^ ROUND_KEY[k + 10];
+    tmp[11] = INV[st[15]] ^ ROUND_KEY[k + 11];
+    tmp[12] = INV[st[12]] ^ ROUND_KEY[k + 12];
+    tmp[13] = INV[st[9]]  ^ ROUND_KEY[k + 13];
+    tmp[14] = INV[st[6]]  ^ ROUND_KEY[k + 14];
+    tmp[15] = INV[st[3]]  ^ ROUND_KEY[k + 15];
+
     if (round) {
-      for (var b = 0; b < 16; b += 4) {
-        var c0 = st[b], c1 = st[b + 1], c2 = st[b + 2], c3 = st[b + 3];
-        st[b]     = gmul(c0, 14) ^ gmul(c1, 11) ^ gmul(c2, 13) ^ gmul(c3, 9);
-        st[b + 1] = gmul(c1, 14) ^ gmul(c2, 11) ^ gmul(c3, 13) ^ gmul(c0, 9);
-        st[b + 2] = gmul(c2, 14) ^ gmul(c3, 11) ^ gmul(c0, 13) ^ gmul(c1, 9);
-        st[b + 3] = gmul(c3, 14) ^ gmul(c0, 11) ^ gmul(c1, 13) ^ gmul(c2, 9);
-      }
+      // 逆列混淆
+      var c0 = tmp[0], c1 = tmp[1], c2 = tmp[2], c3 = tmp[3];
+      st[0] = M14[c0] ^ M11[c1] ^ M13[c2] ^ M9[c3];
+      st[1] = M14[c1] ^ M11[c2] ^ M13[c3] ^ M9[c0];
+      st[2] = M14[c2] ^ M11[c3] ^ M13[c0] ^ M9[c1];
+      st[3] = M14[c3] ^ M11[c0] ^ M13[c1] ^ M9[c2];
+      c0 = tmp[4]; c1 = tmp[5]; c2 = tmp[6]; c3 = tmp[7];
+      st[4] = M14[c0] ^ M11[c1] ^ M13[c2] ^ M9[c3];
+      st[5] = M14[c1] ^ M11[c2] ^ M13[c3] ^ M9[c0];
+      st[6] = M14[c2] ^ M11[c3] ^ M13[c0] ^ M9[c1];
+      st[7] = M14[c3] ^ M11[c0] ^ M13[c1] ^ M9[c2];
+      c0 = tmp[8]; c1 = tmp[9]; c2 = tmp[10]; c3 = tmp[11];
+      st[8]  = M14[c0] ^ M11[c1] ^ M13[c2] ^ M9[c3];
+      st[9]  = M14[c1] ^ M11[c2] ^ M13[c3] ^ M9[c0];
+      st[10] = M14[c2] ^ M11[c3] ^ M13[c0] ^ M9[c1];
+      st[11] = M14[c3] ^ M11[c0] ^ M13[c1] ^ M9[c2];
+      c0 = tmp[12]; c1 = tmp[13]; c2 = tmp[14]; c3 = tmp[15];
+      st[12] = M14[c0] ^ M11[c1] ^ M13[c2] ^ M9[c3];
+      st[13] = M14[c1] ^ M11[c2] ^ M13[c3] ^ M9[c0];
+      st[14] = M14[c2] ^ M11[c3] ^ M13[c0] ^ M9[c1];
+      st[15] = M14[c3] ^ M11[c0] ^ M13[c1] ^ M9[c2];
+    } else {
+      for (var j = 0; j < 16; j++) st[j] = tmp[j];
     }
   }
 
