@@ -165,18 +165,25 @@ var HOSTS = /^https:\/\/pic\.(?:(?:qnlycc|drleao|eanfog|zdmhyg|tuafjz|hfdqcn)\.c
 (function main() {
   try {
     if (!HOSTS.test(String($request && $request.url || ""))) return $done({});
-    if (Number($response && $response.status) !== 200) return $done({});
+    // 源站超时/错误时，body 是 CDN 的错误页（几百字节），放行会给客户端一坨乱码。
+    // 直接 abort，让客户端按「图片加载失败」处理，比显示错误页更干净。
+    if (Number($response && $response.status) !== 200) {
+      log("upstream " + $response.status + ", abort");
+      return $done({ abort: true });
+    }
 
     var body = toBytes($response.body, $response.bodyBytes);
-    if (!body) throw new Error("请开启二进制响应体（binary-body-mode / binary_body）");
-    if (body.length > 4 * 1024 * 1024) throw new Error("图片超过 4 MiB");
+    if (!body) { log("no binary body"); return $done({}); }
 
-    // 已经是明文（或重复命中）就不再解密。
+    // 已经是明文（或重复命中、别的模块已解密）就不再处理。
     if (sniff(body)) return $done({});
+
+    // 长度不是 16 的倍数：不是 AES 块，多半是明文或错误页，原样放行。
+    if (!body.length || body.length % 16) { log("len " + body.length + " not %16, pass"); return $done({}); }
 
     var plain = decrypt(body);
     var type = sniff(plain);
-    if (!type) throw new Error("解密结果不是图片");
+    if (!type) { log("decrypt result not an image, pass"); return $done({}); }
 
     var result = { headers: cleanHeaders($response.headers, type), body: plain };
     if (PLATFORM === "Quantumult X") {
