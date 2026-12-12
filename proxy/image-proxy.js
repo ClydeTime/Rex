@@ -169,7 +169,7 @@ var HOSTS = /^https:\/\/pic\.(?:(?:qnlycc|drleao|eanfog|zdmhyg|tuafjz|hfdqcn)\.c
 
     var body = toBytes($response.body, $response.bodyBytes);
     if (!body) throw new Error("请开启二进制响应体（binary-body-mode / binary_body）");
-    if (body.length > 8 * 1024 * 1024) throw new Error("图片超过 8 MiB");
+    if (body.length > 4 * 1024 * 1024) throw new Error("图片超过 4 MiB");
 
     // 已经是明文（或重复命中）就不再解密。
     if (sniff(body)) return $done({});
