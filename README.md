@@ -6,11 +6,22 @@ Rex 模块与配套工具。
 
 ### 黄果短剧
 
-AI 短剧、AI 漫剧、榜单和吃瓜，支持搜索与播放。
+AI 短剧、AI 漫剧、黄果原创、热门标签、专题专辑、榜单与吃瓜，支持搜索与播放。
 
-**安装**：[点此在 Rex 中安装](https://rexnow.tv/widget/?url=https://raw.githubusercontent.com/ClydeTime/Rex/refs/heads/main/modules/huangguo.js)
+**安装模块**：[点此在 Rex 中安装](https://rexnow.tv/widget/?url=https://raw.githubusercontent.com/ClydeTime/Rex/refs/heads/main/modules/huangguo.js)
+
+**安装发现页**：[下载 huangguo-home.rex](home/huangguo-home.rex)，在 Rex 中导入
 
 > 封面和详情页图片需要配合代理工具解密，见 [proxy](#proxy)。
+
+## home
+
+黄果短剧发现页，包含首屏、榜单、标签、专题、原创等 21 个页面板块。
+
+| 文件 | 说明 |
+|---|---|
+| `huangguo-home.rex` | 可直接导入 Rex 的发现页包 |
+| `huangguo-home/` | 解包后的源文件，便于修改 |
 
 ## proxy
 

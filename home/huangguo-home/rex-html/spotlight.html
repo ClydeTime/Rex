@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="rex-widget" content="type=full-width; height=368">
+<title>AI短剧</title><style>
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{font:14px/1.4 -apple-system,system-ui,sans-serif;color:#2b1d0e;background:transparent}
+button{border:0;padding:0;background:transparent;font:inherit;color:inherit;cursor:pointer;text-align:left}
+button:focus{outline:2px solid #f59e0b;outline-offset:-2px}
+img{display:block;object-fit:cover;background:#e8dcc8}
+img:not([src]){visibility:hidden}
+.head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 10px}
+.head h2{margin:0;font-size:17px;font-weight:800;letter-spacing:.5px}
+.head h2 i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#f97316;margin-right:7px}
+.more{font-size:12px;color:#8a6d3b;background:#fff7e8;border:1px solid #f3e2bd;border-radius:999px;padding:4px 10px}
+.empty{color:#a08c66;font-size:13px;padding:18px 4px}
+
+.panel{background:linear-gradient(135deg,#1e1033,#2b1d0e);color:#fff;border-radius:22px;padding:14px 16px;height:368px}
+.body{display:flex;gap:16px}
+.big{position:relative;width:42%;flex:none}
+.big img{width:100%;height:252px;border-radius:16px}
+.big .t{font-size:17px;font-weight:900;margin-top:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.big .m{font-size:12px;color:#fbbf24;margin-top:3px}
+.list{flex:1;min-width:0}
+.row{display:flex;gap:11px;width:100%;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12);align-items:center}
+.row:last-child{border-bottom:0}
+.row img{width:40px;height:54px;border-radius:8px;flex:none}
+.row .mid{flex:1;min-width:0}
+.row .t{font-size:14px;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .m{font-size:11px;color:rgba(255,255,255,.6);margin-top:3px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style></head>
+<body><div class="panel"><div class="head"><h2><i></i>AI短剧</h2>
+<button class="more" id="more">全部 ›</button></div>
+<div class="body"><button class="big" id="big"><img id="cover" alt="">
+<div class="t" id="title">等待内容</div><div class="m" id="meta"></div></button>
+<div class="list" id="list"></div></div></div><script>(function(){
+var api=window.RexWidget;
+function el(id){return document.getElementById(id)}
+function items(){var c=api&&api.content;return c&&c.items?c.items:[]}
+function poster(it){return it&&(it.posterPath||it.detailPoster||it.coverUrl)}
+function meta(it){var p=[];if(it&&typeof it.rating==='number')p.push(it.rating.toFixed(1)+' 分');if(it&&it.genreTitle)p.push(it.genreTitle);return p.join(' · ')}
+function openItem(it){if(it&&api)api.open('item',it.id).catch(function(){})}
+function openList(){if(api)api.open('list').catch(function(){})}
+function setImg(img,it){var s=poster(it);if(s)img.setAttribute('src',s);else img.removeAttribute('src')}
+function cut(t,n){t=String(t||'');return t.length>n?t.slice(0,n)+'…':t}
+
+var cur=null;
+function render(){var list=items();cur=list[0]||null;setImg(el('cover'),cur);
+ el('title').textContent=cur?(cur.title||'未提供标题'):'暂无内容';
+ el('meta').textContent=cur?meta(cur):'';
+ var box=el('list');box.innerHTML='';
+ list.slice(1,5).forEach(function(it){var b=document.createElement('button');b.className='row';
+  var img=document.createElement('img');setImg(img,it);
+  var mid=document.createElement('span');mid.className='mid';
+  var t=document.createElement('div');t.className='t';t.textContent=it.title||'未提供标题';
+  var m=document.createElement('div');m.className='m';m.textContent=meta(it);
+  mid.appendChild(t);mid.appendChild(m);b.appendChild(img);b.appendChild(mid);
+  b.onclick=function(){openItem(it)};box.appendChild(b);});}
+el('big').onclick=function(){openItem(cur)};
+el('more').onclick=openList;
+if(api)api.onContentChanged(render);render();
+})();</script></body></html>

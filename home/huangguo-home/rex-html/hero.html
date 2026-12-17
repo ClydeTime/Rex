@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="rex-widget" content="type=full-width; height=232">
+<title>热门推荐</title><style>
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{font:14px/1.4 -apple-system,system-ui,sans-serif;color:#2b1d0e;background:transparent}
+button{border:0;padding:0;background:transparent;font:inherit;color:inherit;cursor:pointer;text-align:left}
+button:focus{outline:2px solid #f59e0b;outline-offset:-2px}
+img{display:block;object-fit:cover;background:#e8dcc8}
+img:not([src]){visibility:hidden}
+.head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 10px}
+.head h2{margin:0;font-size:17px;font-weight:800;letter-spacing:.5px}
+.head h2 i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#f97316;margin-right:7px}
+.more{font-size:12px;color:#8a6d3b;background:#fff7e8;border:1px solid #f3e2bd;border-radius:999px;padding:4px 10px}
+.empty{color:#a08c66;font-size:13px;padding:18px 4px}
+
+.hero{position:relative;height:232px;border-radius:22px;overflow:hidden;background:#241407;color:#fff}
+.film{position:absolute;left:0;right:0;height:5px;background:#160b02;z-index:3;
+ background:linear-gradient(90deg,#f7e3c3,#fbbf24)}
+.film.top{top:0}.film.bot{bottom:0}
+.cover{position:absolute;left:14px;top:14px;width:38%;height:204px;border-radius:14px}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,transparent 30%,rgba(24,12,2,.55) 52%,#241407 72%)}
+.info{position:absolute;right:16px;top:20px;width:52%;z-index:2}
+.brand{color:#fbbf24;font-style:italic;font-size:15px;letter-spacing:1px}
+.info h1{margin:7px 0;font-size:23px;line-height:1.2;font-weight:900;max-height:56px;overflow:hidden}
+.meta{color:#fde68a;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.desc{color:rgba(255,255,255,.72);font-size:12px;line-height:1.5;margin-top:8px;height:36px;overflow:hidden}
+.row{display:flex;gap:8px;margin-top:12px;align-items:center}
+.watch{background:linear-gradient(90deg,#fbbf24,#f97316);color:#2b1d0e;font-weight:800;border-radius:999px;padding:9px 16px;font-size:13px;flex:none}
+.nav{width:34px;height:34px;flex:none;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;text-align:center;font-size:17px}
+.dots{margin-top:12px;color:#fbbf24;font-size:9px;letter-spacing:5px;pointer-events:none}
+.wide .cover{width:34%}.wide .info{width:58%}
+</style></head>
+<body><div class="hero" id="hero"><div class="film top"></div><img class="cover" id="cover" alt="">
+<div class="shade"></div><div class="info"><div class="brand">热门推荐</div>
+<h1 id="title">等待内容</h1><div class="meta" id="meta"></div><p class="desc" id="desc"></p>
+<div class="row"><button class="watch" id="watch">▶ 立即观看</button>
+<button class="nav" id="prev" aria-label="上一部">‹</button><button class="nav" id="next" aria-label="下一部">›</button></div><div class="dots" id="dots"></div></div>
+<div class="film bot"></div></div><script>(function(){
+var api=window.RexWidget;
+function el(id){return document.getElementById(id)}
+function items(){var c=api&&api.content;return c&&c.items?c.items:[]}
+function poster(it){return it&&(it.posterPath||it.detailPoster||it.coverUrl)}
+function meta(it){var p=[];if(it&&typeof it.rating==='number')p.push(it.rating.toFixed(1)+' 分');if(it&&it.genreTitle)p.push(it.genreTitle);return p.join(' · ')}
+function openItem(it){if(it&&api)api.open('item',it.id).catch(function(){})}
+function openList(){if(api)api.open('list').catch(function(){})}
+function setImg(img,it){var s=poster(it);if(s)img.setAttribute('src',s);else img.removeAttribute('src')}
+function cut(t,n){t=String(t||'');return t.length>n?t.slice(0,n)+'…':t}
+
+var idx=0,cur=null;
+function render(){var list=items().slice(0,8);if(idx>=list.length)idx=0;cur=list[idx]||null;
+ el('hero').className='hero'+((api&&api.layout&&api.layout.width>=640)?' wide':'');
+ if(!cur){el('title').textContent='暂无内容';return}
+ setImg(el('cover'),cur);el('title').textContent=cur.title||'未提供标题';
+ el('meta').textContent=meta(cur);el('desc').textContent=cut(cur.description||'',37);
+ var d='';for(var i=0;i<list.length;i++)d+=(i===idx?'●':'○');el('dots').textContent=d;}
+el('watch').onclick=function(){openItem(cur)};
+el('prev').onclick=function(){var n=Math.min(items().length,8);if(n)idx=(idx-1+n)%n;render()};
+el('next').onclick=function(){var n=Math.min(items().length,8);if(n)idx=(idx+1)%n;render()};
+if(api){api.onContentChanged(render);api.onLayoutChanged(render)}render();
+})();</script></body></html>

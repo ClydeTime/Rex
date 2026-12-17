@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="rex-widget" content="type=full-width; height=348">
+<title>AI漫剧</title><style>
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{font:14px/1.4 -apple-system,system-ui,sans-serif;color:#2b1d0e;background:transparent}
+button{border:0;padding:0;background:transparent;font:inherit;color:inherit;cursor:pointer;text-align:left}
+button:focus{outline:2px solid #f59e0b;outline-offset:-2px}
+img{display:block;object-fit:cover;background:#e8dcc8}
+img:not([src]){visibility:hidden}
+.head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 10px}
+.head h2{margin:0;font-size:17px;font-weight:800;letter-spacing:.5px}
+.head h2 i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#f97316;margin-right:7px}
+.more{font-size:12px;color:#8a6d3b;background:#fff7e8;border:1px solid #f3e2bd;border-radius:999px;padding:4px 10px}
+.empty{color:#a08c66;font-size:13px;padding:18px 4px}
+
+.panel{background:#fffaf0;border:1px solid #f3e2bd;border-radius:22px;padding:14px 16px;height:348px}
+.row{display:flex;gap:12px;align-items:flex-start}
+.card{flex:1;background:#fff;border:2px solid #2b1d0e;border-radius:14px;overflow:hidden;text-align:left}
+.card.mid{margin-top:30px}
+.card img{width:100%;height:196px}
+.card .t{font-size:14px;font-weight:800;line-height:1.35;padding:9px 10px;height:48px;overflow:hidden}
+</style></head>
+<body><div class="panel"><div class="head"><h2><i></i>AI漫剧</h2>
+<button class="more" id="more">全部 ›</button></div><div class="row" id="row"></div></div><script>(function(){
+var api=window.RexWidget;
+function el(id){return document.getElementById(id)}
+function items(){var c=api&&api.content;return c&&c.items?c.items:[]}
+function poster(it){return it&&(it.posterPath||it.detailPoster||it.coverUrl)}
+function meta(it){var p=[];if(it&&typeof it.rating==='number')p.push(it.rating.toFixed(1)+' 分');if(it&&it.genreTitle)p.push(it.genreTitle);return p.join(' · ')}
+function openItem(it){if(it&&api)api.open('item',it.id).catch(function(){})}
+function openList(){if(api)api.open('list').catch(function(){})}
+function setImg(img,it){var s=poster(it);if(s)img.setAttribute('src',s);else img.removeAttribute('src')}
+function cut(t,n){t=String(t||'');return t.length>n?t.slice(0,n)+'…':t}
+
+function render(){var row=el('row');row.innerHTML='';
+ items().slice(0,3).forEach(function(it,i){
+  var b=document.createElement('button');b.className='card'+(i===1?' mid':'');
+  var img=document.createElement('img');setImg(img,it);b.appendChild(img);
+  var t=document.createElement('div');t.className='t';t.textContent=cut(it.title||'未提供标题',13);b.appendChild(t);
+  b.onclick=function(){openItem(it)};row.appendChild(b);});}
+el('more').onclick=openList;
+if(api)api.onContentChanged(render);render();
+})();</script></body></html>
