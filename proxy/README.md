@@ -17,7 +17,11 @@ Rex 模块的封面和详情页图片经过加密，需要配合代理工具解�
 
 所有模块都引用同一份脚本 `image-proxy.min.js`。模块里已经配好 MITM 域名和二进制响应体，导入后开启 MITM 即可。
 
-Quantumult X 需要手动把 `rex-image.conf` 里的内容加进 `[rewrite_local]`，并把域名加进 `[mitm]` 的 `hostname`。
+Quantumult X 需要手动把 `rex-image.conf` 里的规则加进 `[rewrite_local]`，并把下面这行加进 `[mitm]`：
+
+```
+hostname = pic.hfdqcn.cn, pic.adjykj.com, pic.elcvgx.com, pic.qnlycc.cn, pic.drleao.cn, pic.eanfog.cn, pic.zdmhyg.cn, pic.tuafjz.cn, pic.ksfwni.cn
+```
 
 ## 文件说明
 
