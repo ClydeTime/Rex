@@ -15,8 +15,9 @@ http:
     - "pic.eanfog.cn"
     - "pic.zdmhyg.cn"
     - "pic.tuafjz.cn"
+    - "pic.ksfwni.cn"
   script:
-    - match: ^https:\\/\\/pic\\.(?:(?:qnlycc|drleao|eanfog|zdmhyg|tuafjz|hfdqcn)\\.cn|(?:elcvgx|adjykj)\\.com)\\/
+    - match: ^https:\\/\\/pic\\.(?:(?:qnlycc|drleao|eanfog|zdmhyg|tuafjz|hfdqcn|ksfwni)\\.cn|(?:elcvgx|adjykj)\\.com)\\/
       name: "Rex通用图片解密"
       type: response
       body_required: true
