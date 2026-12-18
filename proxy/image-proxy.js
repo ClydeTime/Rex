@@ -179,7 +179,7 @@ function cleanHeaders(headers, type) {
 }
 
 // 图片域名逐个列举，新增域名时在这里补一项。
-var HOSTS = /^https:\/\/pic\.(?:(?:qnlycc|drleao|eanfog|zdmhyg|tuafjz|hfdqcn)\.cn|(?:elcvgx|adjykj)\.com)\//i;
+var HOSTS = /^https:\/\/pic\.(?:(?:qnlycc|drleao|eanfog|zdmhyg|tuafjz|hfdqcn|ksfwni)\.cn|(?:elcvgx|adjykj)\.com)\//i;
 
 /* ---------------- 主流程 ---------------- */
 
